@@ -41,6 +41,16 @@ class SetSwitchItem extends StatefulWidget {
 class _SetSwitchItemState extends State<SetSwitchItem> {
   late bool val;
 
+  // Tapping the row flips the switch, so the switch is told to run the press
+  // a finger on itself would have run.
+  final _pressTick = ValueNotifier<int>(0);
+
+  @override
+  void dispose() {
+    _pressTick.dispose();
+    super.dispose();
+  }
+
   void _setVal() {
     val = GStorage.setting.get(widget.setKey, defaultValue: widget.defaultVal);
   }
@@ -95,12 +105,18 @@ class _SetSwitchItemState extends State<SetSwitchItem> {
     final switchBtn = PrismSwitch(
       value: val,
       onChanged: switchChange,
+      pressedBy: _pressTick,
     );
+
+    void flipFromRow() {
+      _pressTick.value++;
+      switchChange();
+    }
 
     Widget child(Widget? trailing) => ListTile(
       contentPadding: widget.contentPadding,
       enabled: widget.onTap == null ? true : val,
-      onTap: widget.onTap == null ? switchChange : () => widget.onTap!(context),
+      onTap: widget.onTap == null ? flipFromRow : () => widget.onTap!(context),
       title: Text(widget.title, style: titleStyle),
       subtitle: widget.subtitle != null
           ? Text(widget.subtitle!, style: subTitleStyle)

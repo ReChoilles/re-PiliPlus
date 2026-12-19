@@ -19,11 +19,16 @@ class Switch extends StatefulWidget {
     required this.value,
     required this.onChanged,
     this.semanticLabel,
+    this.pressedBy,
   });
 
   final bool value;
   final ValueChanged<bool>? onChanged;
   final String? semanticLabel;
+
+  /// A tick here runs the press a finger would, so a row that flips the switch
+  /// on its own tap still lifts the thumb and shows the lens.
+  final Listenable? pressedBy;
 
   static const trackWidth = 52.0;
   static const trackHeight = 32.0;
@@ -70,6 +75,18 @@ class _SwitchState extends State<Switch> with TickerProviderStateMixin {
   var _focused = false;
 
   @override
+  void initState() {
+    super.initState();
+    widget.pressedBy?.addListener(_handleExternalPress);
+  }
+
+  void _handleExternalPress() {
+    if (mounted) {
+      _liftAcross();
+    }
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _toggle.duration = context.motionDuration(_toggleDuration);
@@ -79,6 +96,10 @@ class _SwitchState extends State<Switch> with TickerProviderStateMixin {
   @override
   void didUpdateWidget(Switch oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.pressedBy != widget.pressedBy) {
+      oldWidget.pressedBy?.removeListener(_handleExternalPress);
+      widget.pressedBy?.addListener(_handleExternalPress);
+    }
     if (oldWidget.value != widget.value) {
       if (_toggle.isDismissed || _toggle.isCompleted) {
         _position
@@ -96,6 +117,7 @@ class _SwitchState extends State<Switch> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    widget.pressedBy?.removeListener(_handleExternalPress);
     _tapLiftTimer?.cancel();
     _position.dispose();
     _press.dispose();

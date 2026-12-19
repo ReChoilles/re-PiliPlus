@@ -9,11 +9,16 @@ class PrismSwitch extends StatelessWidget {
     required this.value,
     required this.onChanged,
     this.semanticLabel,
+    this.pressedBy,
   });
 
   final bool value;
   final ValueChanged<bool>? onChanged;
   final String? semanticLabel;
+
+  /// A tick here runs the press a finger would, for rows that flip the switch
+  /// from their own tap.
+  final Listenable? pressedBy;
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +26,7 @@ class PrismSwitch extends StatelessWidget {
       value: value,
       onChanged: onChanged,
       semanticLabel: semanticLabel,
+      pressedBy: pressedBy,
     );
   }
 }
