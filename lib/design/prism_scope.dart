@@ -25,6 +25,8 @@ class PrismScope extends StatelessWidget {
   /// How much glass the panes draw; null leaves every surface a fill.
   final prism_glass.LiquidGlassQuality? liquidGlass;
 
+  final Widget child;
+
   @override
   Widget build(BuildContext context) {
     final glass = liquidGlass;
