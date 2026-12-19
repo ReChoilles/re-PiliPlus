@@ -507,10 +507,25 @@ class _DockSurface extends StatelessWidget {
   return size;
 }
 
-class NavigationDockDestination {
-  const NavigationDockDestination({required this.glyph, required this.label});
+/// Draws a destination's mark in place of a [Glyph], colored and sized as the
+/// dock would color and size one, so a mark the dock has no glyph for still
+/// takes the lens tint.
+typedef NavigationDockIconBuilder = Widget Function(
+  BuildContext context,
+  Color color,
+  double size,
+  bool selected,
+);
 
-  final Glyph glyph;
+class NavigationDockDestination {
+  const NavigationDockDestination({
+    required this.label,
+    this.glyph,
+    this.iconBuilder,
+  }) : assert(glyph != null || iconBuilder != null);
+
+  final Glyph? glyph;
+  final NavigationDockIconBuilder? iconBuilder;
   final String label;
 }
 
@@ -1874,12 +1889,15 @@ class _FloatingBarItemState extends State<_FloatingBarItem> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            GlyphIcon(
-              widget.destination.glyph,
-              size: _iconSize,
-              color: color,
-              fill: 1,
-            ),
+            if (widget.destination.iconBuilder case final builder?)
+              builder(context, color, _iconSize, widget.selected)
+            else
+              GlyphIcon(
+                widget.destination.glyph!,
+                size: _iconSize,
+                color: color,
+                fill: 1,
+              ),
             const SizedBox(height: _labelGap),
             SizedBox(
               height: widget.labelHeight,
