@@ -8,6 +8,7 @@ import 'package:PiliPlus/models_new/msg/session_ss/data.dart';
 import 'package:PiliPlus/pages/whisper_link_setting/controller.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/design/components/prism_switch.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -108,7 +109,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
       trailing: Transform.scale(
         alignment: Alignment.centerRight,
         scale: 0.8,
-        child: Switch(
+        child: PrismSwitch(
           value: isBlocked,
           onChanged: (value) => _controller.setBlock(isBlocked),
         ),
@@ -209,7 +210,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                   trailing: Transform.scale(
                     alignment: Alignment.centerRight,
                     scale: 0.8,
-                    child: Switch(
+                    child: PrismSwitch(
                       value: response.pushSetting == 0,
                       onChanged: (value) =>
                           _controller.setPush(response.pushSetting == 0),
@@ -225,7 +226,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                   trailing: Transform.scale(
                     alignment: Alignment.centerRight,
                     scale: 0.8,
-                    child: Switch(
+                    child: PrismSwitch(
                       value: _controller.isPinned.value,
                       onChanged: (value) => _controller.setPin(),
                     ),
@@ -255,7 +256,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                 trailing: Transform.scale(
                   alignment: Alignment.centerRight,
                   scale: 0.8,
-                  child: Switch(
+                  child: PrismSwitch(
                     value: response.first.setting == 1,
                     onChanged: (value) =>
                         _controller.setMute(response.first.setting == 1),

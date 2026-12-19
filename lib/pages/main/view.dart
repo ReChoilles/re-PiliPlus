@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/floating_navigation_bar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/main_layout.dart';
@@ -21,6 +20,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nativeapi/nativeapi.dart' as nativeapi;
+import 'package:prism_ui/navigation_dock.dart' as prism_dock;
 
 class MainApp extends StatefulWidget {
   const MainApp({super.key});
@@ -152,19 +152,26 @@ class _MainAppState extends PopScopeState<MainApp>
     Widget? bottomNav;
     if (_mainController.navigationBars.length > 1) {
       if (_mainController.floatingNavBar) {
+        // FlClash's dock: one glass pill, the selected item under a lens that
+        // bends what is behind it, the rest holding their marks. The marks are
+        // PiliPlus's own, drawn by the dock in the lens tint.
         bottomNav = Obx(
-          () => FloatingNavigationBar(
-            onDestinationSelected: _mainController.setIndex,
+          () => prism_dock.NavigationDock(
             selectedIndex: _mainController.selectedIndex.value,
-            destinations: _mainController.navigationBars
-                .map(
-                  (e) => FloatingNavigationDestination(
-                    label: e.label,
-                    icon: _buildIcon(type: e),
-                    selectedIcon: _buildIcon(type: e, selected: true),
-                  ),
-                )
-                .toList(),
+            onSelected: _mainController.setIndex,
+            destinations: [
+              for (final item in _mainController.navigationBars)
+                prism_dock.NavigationDockDestination(
+                  label: item.label,
+                  iconBuilder: (context, color, size, selected) =>
+                      _buildDockIcon(
+                        item,
+                        color: color,
+                        size: size,
+                        selected: selected,
+                      ),
+                ),
+            ],
           ),
         );
       } else if (_mainController.enableMYBar) {
@@ -382,6 +389,36 @@ class _MainAppState extends PopScopeState<MainApp>
     }
 
     return child;
+  }
+
+  /// The dock tints and sizes every mark itself, so a mark hands it the icon
+  /// rather than a finished [Icon].
+  Widget _buildDockIcon(
+    NavigationBarType type, {
+    required Color color,
+    required double size,
+    required bool selected,
+  }) {
+    final glyph = Icon(
+      (selected ? type.selectIcon : type.icon).icon,
+      size: size,
+      color: color,
+    );
+    return type == .dynamics
+        ? Obx(
+            () {
+              final dynCount = _mainController.dynCount.value;
+              return Badge(
+                isLabelVisible: dynCount > 0,
+                label: _mainController.dynamicBadgeMode == .number
+                    ? Text(dynCount.toString())
+                    : null,
+                padding: const .symmetric(horizontal: 6),
+                child: glyph,
+              );
+            },
+          )
+        : glyph;
   }
 
   Widget _buildIcon({required NavigationBarType type, bool selected = false}) {

@@ -9,6 +9,7 @@ import 'package:PiliPlus/utils/device_utils.dart';
 import 'package:PiliPlus/utils/duration_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
+import 'package:PiliPlus/design/components/prism_switch.dart';
 import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPicker;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -311,7 +312,7 @@ class ShutdownTimerService {
                         trailing: Transform.scale(
                           alignment: .centerRight,
                           scale: 0.8,
-                          child: Switch(
+                          child: PrismSwitch(
                             value: _waitUntilCompleted,
                             onChanged: onChanged,
                           ),

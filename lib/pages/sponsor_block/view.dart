@@ -14,6 +14,7 @@ import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:PiliPlus/utils/utils.dart';
+import 'package:PiliPlus/design/components/prism_switch.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -229,7 +230,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         trailing: Transform.scale(
           alignment: Alignment.centerRight,
           scale: 0.8,
-          child: Switch(
+          child: PrismSwitch(
             value: _blockToast,
             onChanged: (val) => update(),
           ),
@@ -264,7 +265,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         trailing: Transform.scale(
           alignment: Alignment.centerRight,
           scale: 0.8,
-          child: Switch(
+          child: PrismSwitch(
             value: _blockTrack,
             onChanged: (val) => update(),
           ),

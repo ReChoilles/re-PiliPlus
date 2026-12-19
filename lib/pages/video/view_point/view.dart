@@ -11,6 +11,7 @@ import 'package:PiliPlus/pages/video/controller.dart';
 import 'package:PiliPlus/plugin/pl_player/controller.dart';
 import 'package:PiliPlus/utils/duration_utils.dart';
 import 'package:PiliPlus/utils/scroll_offset_helper.dart';
+import 'package:PiliPlus/design/components/prism_switch.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -91,7 +92,7 @@ class _ViewPointsPageState extends State<ViewPointsPage>
               () => Transform.scale(
                 alignment: .centerLeft,
                 scale: 0.8,
-                child: Switch(
+                child: PrismSwitch(
                   value: videoDetailController.showVP.value,
                   onChanged: videoDetailController.showVP.call,
                 ),

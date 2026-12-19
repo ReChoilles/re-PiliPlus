@@ -4,6 +4,7 @@ import 'package:PiliPlus/common/widgets/view_sliver_safe_area.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models_new/space_setting/privacy.dart';
 import 'package:PiliPlus/pages/space_setting/controller.dart';
+import 'package:PiliPlus/design/components/prism_switch.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -117,7 +118,7 @@ class _SpaceSettingPageState extends State<SpaceSettingPage> {
           trailing: Transform.scale(
             alignment: Alignment.centerRight,
             scale: 0.8,
-            child: Switch(
+            child: PrismSwitch(
               value: item.boolVal,
               onChanged: onChanged,
             ),

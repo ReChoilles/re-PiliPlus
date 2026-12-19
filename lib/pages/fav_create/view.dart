@@ -13,6 +13,7 @@ import 'package:PiliPlus/utils/bili_utils.dart';
 import 'package:PiliPlus/utils/extension/file_ext.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:PiliPlus/design/components/prism_switch.dart';
 import 'package:easy_debounce/easy_throttle.dart';
 import 'package:flutter/services.dart' show LengthLimitingTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -385,7 +386,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                   trailing: Transform.scale(
                     alignment: Alignment.centerRight,
                     scale: 0.8,
-                    child: Switch(
+                    child: PrismSwitch(
                       value: _isPublic,
                       onChanged: (value) => onTap(),
                     ),
