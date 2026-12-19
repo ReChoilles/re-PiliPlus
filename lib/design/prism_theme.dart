@@ -295,19 +295,24 @@ abstract final class DesignTheme {
           fontSize: prism_type.AppTextStyle.subheadline.size,
           color: onSurfaceVariant,
         ),
-        border: prism_shape.AppInputBorder(
+        border: OutlineInputBorder(
+          borderRadius: prism_shape.AppRadius.md,
           borderSide: BorderSide(color: scheme.outlineVariant),
         ),
-        enabledBorder: prism_shape.AppInputBorder(
+        enabledBorder: OutlineInputBorder(
+          borderRadius: prism_shape.AppRadius.md,
           borderSide: BorderSide(color: scheme.outlineVariant),
         ),
-        focusedBorder: prism_shape.AppInputBorder(
+        focusedBorder: OutlineInputBorder(
+          borderRadius: prism_shape.AppRadius.md,
           borderSide: BorderSide(color: scheme.primary, width: 2),
         ),
-        errorBorder: prism_shape.AppInputBorder(
+        errorBorder: OutlineInputBorder(
+          borderRadius: prism_shape.AppRadius.md,
           borderSide: BorderSide(color: scheme.error),
         ),
-        focusedErrorBorder: prism_shape.AppInputBorder(
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: prism_shape.AppRadius.md,
           borderSide: BorderSide(color: scheme.error, width: 2),
         ),
       ),
