@@ -9,6 +9,7 @@ import 'package:PiliPlus/common/widgets/scale_app.dart';
 import 'package:PiliPlus/common/widgets/scroll_behavior.dart';
 import 'package:PiliPlus/design/design.dart';
 import 'package:PiliPlus/http/init.dart';
+import 'package:PiliPlus/models/common/theme/liquid_glass_mode.dart';
 import 'package:PiliPlus/models/common/theme/theme_color_type.dart';
 import 'package:PiliPlus/plugin/pl_player/utils/fullscreen.dart';
 import 'package:PiliPlus/router/app_pages.dart';
@@ -49,6 +50,7 @@ import 'package:media_kit/media_kit.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:prism_ui/color_scheme.dart' as prism_scheme;
+import 'package:prism_ui/liquid_glass.dart' as prism_glass;
 import 'package:screen_brightness_platform_interface/screen_brightness_platform_interface.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -387,6 +389,11 @@ class MyApp extends StatelessWidget {
       child = PrismScope(
         scheme: prismTheme,
         fontFamily: FontUtils.fontFamily,
+        liquidGlass: switch (Pref.liquidGlass) {
+          LiquidGlassMode.none => null,
+          LiquidGlassMode.standard => prism_glass.LiquidGlassQuality.standard,
+          LiquidGlassMode.ultra => prism_glass.LiquidGlassQuality.ultra,
+        },
         child: child!,
       );
     }

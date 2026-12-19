@@ -5,6 +5,8 @@
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/liquid_glass.dart' as prism_glass;
+import 'package:prism_ui/theme_data.dart' as prism;
 
 const double _kMaxLabelTextScaleFactor = 1.3;
 
@@ -66,12 +68,45 @@ class FloatingNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final defaults = _NavigationBarDefaultsM3(context);
+    final glass = prism_glass.LiquidGlassScope.of(context);
 
     final navigationBarTheme = NavigationBarTheme.of(context);
     final effectiveLabelBehavior =
         labelBehavior ??
         navigationBarTheme.labelBehavior ??
         defaults.labelBehavior!;
+
+    final bar = Padding(
+      padding: _kIndicatorPadding,
+      child: Row(
+        crossAxisAlignment: .stretch,
+        children: <Widget>[
+          for (int i = 0; i < destinations.length; i++)
+            Expanded(
+              child: _SelectableAnimatedBuilder(
+                duration: animationDuration,
+                isSelected: i == selectedIndex,
+                builder: (context, animation) {
+                  return _NavigationDestinationInfo(
+                    index: i,
+                    selectedIndex: selectedIndex,
+                    totalNumberOfDestinations: destinations.length,
+                    selectedAnimation: animation,
+                    labelBehavior: effectiveLabelBehavior,
+                    indicatorColor: indicatorColor,
+                    indicatorShape: indicatorShape,
+                    overlayColor: overlayColor,
+                    onTap: _handleTap(i),
+                    labelTextStyle: labelTextStyle,
+                    labelPadding: labelPadding,
+                    child: destinations[i],
+                  );
+                },
+              ),
+            ),
+        ],
+      ),
+    );
 
     return ViewSafeArea.horizontal(
       bottom: true,
@@ -81,51 +116,35 @@ class FloatingNavigationBar extends StatelessWidget {
         width: destinations.length * _kIndicatorWidth,
         child: DecoratedBox(
           decoration: ShapeDecoration(
-            color: ElevationOverlay.applySurfaceTint(
-              backgroundColor ??
-                  navigationBarTheme.backgroundColor ??
-                  defaults.backgroundColor!,
-              surfaceTintColor ??
-                  navigationBarTheme.surfaceTintColor ??
-                  defaults.surfaceTintColor,
-              elevation ?? navigationBarTheme.elevation ?? defaults.elevation!,
-            ),
+            // Glass carries the fill itself, so the pill leaves the page
+            // showing through it.
+            color: glass
+                ? const Color(0x00000000)
+                : ElevationOverlay.applySurfaceTint(
+                    backgroundColor ??
+                        navigationBarTheme.backgroundColor ??
+                        defaults.backgroundColor!,
+                    surfaceTintColor ??
+                        navigationBarTheme.surfaceTintColor ??
+                        defaults.surfaceTintColor,
+                    elevation ??
+                        navigationBarTheme.elevation ??
+                        defaults.elevation!,
+                  ),
             shape: RoundedSuperellipseBorder(
               side: defaults.borderSide,
               borderRadius: _kBorderRadius,
             ),
           ),
-          child: Padding(
-            padding: _kIndicatorPadding,
-            child: Row(
-              crossAxisAlignment: .stretch,
-              children: <Widget>[
-                for (int i = 0; i < destinations.length; i++)
-                  Expanded(
-                    child: _SelectableAnimatedBuilder(
-                      duration: animationDuration,
-                      isSelected: i == selectedIndex,
-                      builder: (context, animation) {
-                        return _NavigationDestinationInfo(
-                          index: i,
-                          selectedIndex: selectedIndex,
-                          totalNumberOfDestinations: destinations.length,
-                          selectedAnimation: animation,
-                          labelBehavior: effectiveLabelBehavior,
-                          indicatorColor: indicatorColor,
-                          indicatorShape: indicatorShape,
-                          overlayColor: overlayColor,
-                          onTap: _handleTap(i),
-                          labelTextStyle: labelTextStyle,
-                          labelPadding: labelPadding,
-                          child: destinations[i],
-                        );
-                      },
-                    ),
+          child: glass
+              ? prism_glass.LiquidGlass(
+                  style: prism_glass.LiquidGlassStyle.pill(
+                    prism.Theme.of(context).colorScheme,
                   ),
-              ],
-            ),
-          ),
+                  borderRadius: _kBorderRadius,
+                  child: bar,
+                )
+              : bar,
         ),
       ),
     );

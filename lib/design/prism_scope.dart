@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:prism_ui/color_scheme.dart' as prism_scheme;
+import 'package:prism_ui/liquid_glass.dart' as prism_glass;
 import 'package:prism_ui/surface.dart';
 import 'package:prism_ui/theme_data.dart' as prism;
 
@@ -14,22 +15,36 @@ class PrismScope extends StatelessWidget {
     required this.child,
     this.fontFamily,
     this.fontFamilyFallback,
+    this.liquidGlass,
   });
 
   final prism_scheme.ColorScheme scheme;
   final String? fontFamily;
   final List<String>? fontFamilyFallback;
-  final Widget child;
+
+  /// How much glass the panes draw; null leaves every surface a fill.
+  final prism_glass.LiquidGlassQuality? liquidGlass;
 
   @override
   Widget build(BuildContext context) {
+    final glass = liquidGlass;
+    Widget scope = child;
+    if (glass != null) {
+      // The host captures what lies below the panes, so it stands inside the
+      // scope the panes read and above everything they bend.
+      scope = prism_glass.LiquidGlassScope(
+        enabled: true,
+        quality: glass,
+        child: prism_glass.LiquidGlassHost(enabled: true, child: child),
+      );
+    }
     return prism.Theme(
       data: prism.ThemeData(
         colorScheme: scheme,
         fontFamily: fontFamily,
         fontFamilyFallback: fontFamilyFallback,
       ),
-      child: SurfaceScope(level: SurfaceLevel.page, child: child),
+      child: SurfaceScope(level: SurfaceLevel.page, child: scope),
     );
   }
 }

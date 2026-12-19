@@ -20,6 +20,7 @@ import 'package:PiliPlus/models/common/member/tab_type.dart';
 import 'package:PiliPlus/models/common/mine_tab_type.dart';
 import 'package:PiliPlus/models/common/msg/msg_unread_type.dart';
 import 'package:PiliPlus/models/common/nav_bar_config.dart';
+import 'package:PiliPlus/models/common/theme/liquid_glass_mode.dart';
 import 'package:PiliPlus/models/common/theme/theme_color_type.dart';
 import 'package:PiliPlus/models/common/theme/theme_type.dart';
 import 'package:PiliPlus/pages/main/controller.dart';
@@ -364,6 +365,19 @@ List<SettingsModel> get styleSettings => [
     },
   ),
   NormalModel(
+    leading: const Icon(Icons.blur_on_outlined),
+    title: '液态玻璃',
+    subtitle: '悬浮控件在背景上折射与高光，与主题配色同步',
+    getTrailing: (theme) => Text(
+      Pref.liquidGlass.label,
+      style: theme.textTheme.titleSmall,
+    ),
+    onTap: (context, setState) => _showLiquidGlassDialog(
+      context: context,
+      onChanged: setState,
+    ),
+  ),
+  NormalModel(
     onTap: (context, setState) => Get.toNamed('/colorSetting'),
     leading: const Icon(Icons.color_lens_outlined),
     title: '应用主题',
@@ -458,6 +472,36 @@ void _showQualityDialog({
       SmartDialog.showToast('设置成功');
       onChanged(result.toInt());
     }
+  });
+}
+
+void _showLiquidGlassDialog({
+  required BuildContext context,
+  required VoidCallback onChanged,
+}) {
+  showDialog<LiquidGlassMode>(
+    context: context,
+    builder: (context) => SelectDialog<LiquidGlassMode>(
+      title: '液态玻璃',
+      value: Pref.liquidGlass,
+      values: [
+        for (final mode in LiquidGlassMode.values) (mode, mode.label),
+      ],
+      subtitleBuilder: (context, index, mode) => Text(
+        mode.desc,
+        style: const TextStyle(fontSize: 13),
+      ),
+    ),
+  ).then((result) {
+    if (result == null || result == Pref.liquidGlass) {
+      return;
+    }
+    GStorage.setting
+        .put(SettingBoxKey.liquidGlass, result.index)
+        .whenComplete(() {
+          onChanged();
+          Get.updateMyAppTheme();
+        });
   });
 }
 

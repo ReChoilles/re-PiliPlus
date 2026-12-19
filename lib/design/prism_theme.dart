@@ -184,9 +184,10 @@ abstract final class DesignTheme {
         fontFamily: fontFamily,
         fontWeight: fontWeight,
       ),
-      // A press is prism's ink, not Material's ripple.
+      // A press is prism's ink: a state layer over the whole surface, faded in
+      // and out over 200ms, in place of Material's ripple.
       splashFactory: NoSplash.splashFactory,
-      highlightColor: transparent,
+      highlightColor: onSurface.withValues(alpha: 0.1),
       hoverColor: onSurface.withValues(alpha: 0.04),
       iconTheme: IconThemeData(color: onSurface),
       appBarTheme: base.appBarTheme.copyWith(
