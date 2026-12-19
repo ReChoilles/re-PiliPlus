@@ -337,6 +337,11 @@ abstract final class DesignTheme {
       ),
       listTileTheme: base.listTileTheme.copyWith(
         minVerticalPadding: 12,
+        minTileHeight: 52,
+        horizontalTitleGap: 16,
+        minLeadingWidth: 24,
+        iconColor: onSurface,
+        textColor: onSurface,
         titleTextStyle: TextStyle(
           fontFamily: fontFamily,
           fontSize: prism_type.AppTextStyle.subheadline.size,
@@ -347,6 +352,32 @@ abstract final class DesignTheme {
           fontSize: prism_type.AppTextStyle.footnote.size,
           color: onSurfaceVariant,
         ),
+      ),
+      // A tab is a pill of block under prism, not an underline, and the bar
+      // carries no rule under it.
+      tabBarTheme: base.tabBarTheme.copyWith(
+        labelColor: onSurface,
+        unselectedLabelColor: onSurfaceVariant,
+        labelStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: prism_type.AppTextStyle.subheadline.size,
+          fontWeight: prism_type.AppTextStyle.subheadline.emphasizedWeight,
+        ),
+        unselectedLabelStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: prism_type.AppTextStyle.subheadline.size,
+        ),
+        indicator: ShapeDecoration(
+          color: block,
+          shape: prism_shape.AppShape.all(prism_shape.AppCorner.sm),
+        ),
+        indicatorSize: TabBarIndicatorSize.label,
+        dividerColor: transparent,
+        dividerHeight: 0,
+        overlayColor: WidgetStatePropertyAll(
+          onSurface.withValues(alpha: 0.06),
+        ),
+        splashFactory: NoSplash.splashFactory,
       ),
     );
   }
