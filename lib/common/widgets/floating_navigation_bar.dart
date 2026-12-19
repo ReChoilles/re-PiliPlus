@@ -700,9 +700,6 @@ class _CurvedAnimationBuilderState extends State<_CurvedAnimationBuilder> {
   }
 }
 
-const _indicatorDark = Color(0x15FFFFFF);
-const _indicatorLight = Color(0x10000000);
-
 class _NavigationBarDefaultsM3 extends NavigationBarThemeData {
   _NavigationBarDefaultsM3(this.context)
     : super(
@@ -719,11 +716,15 @@ class _NavigationBarDefaultsM3 extends NavigationBarThemeData {
       ? const BorderSide(color: Color(0x08FFFFFF))
       : const BorderSide(color: Color(0x08000000));
 
+  /// The dock is a float: a level up from the page, so the cards it covers
+  /// read below it, and the only chrome that keeps a shadow.
   @override
-  Color? get backgroundColor => _colors.surfaceContainer;
+  Color? get backgroundColor => _colors.isDark
+      ? _colors.surfaceContainerHigh
+      : _colors.surfaceBright;
 
   @override
-  Color? get shadowColor => Colors.transparent;
+  Color? get shadowColor => Colors.black26;
 
   @override
   Color? get surfaceTintColor => Colors.transparent;
@@ -736,15 +737,16 @@ class _NavigationBarDefaultsM3 extends NavigationBarThemeData {
         color: states.contains(WidgetState.disabled)
             ? _colors.onSurfaceVariant.withValues(alpha: 0.38)
             : states.contains(WidgetState.selected)
-            ? _colors.onSecondaryContainer
+            ? _colors.primary
             : _colors.onSurfaceVariant,
       );
     });
   }
 
+  /// A neutral platter one level above the dock, as iOS marks a tab.
   @override
   Color? get indicatorColor =>
-      _colors.isDark ? _indicatorDark : _indicatorLight;
+      _colors.isDark ? _colors.surfaceContainerHighest : _colors.surfaceContainer;
 
   @override
   ShapeBorder? get indicatorShape => const StadiumBorder();
@@ -757,7 +759,7 @@ class _NavigationBarDefaultsM3 extends NavigationBarThemeData {
         color: states.contains(WidgetState.disabled)
             ? _colors.onSurfaceVariant.withValues(alpha: 0.38)
             : states.contains(WidgetState.selected)
-            ? _colors.onSurface
+            ? _colors.primary
             : _colors.onSurfaceVariant,
       );
     });
