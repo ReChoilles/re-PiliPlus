@@ -1,5 +1,13 @@
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/common_button.dart' as prism;
+import 'package:prism_ui/dialog.dart' as prism;
+
+/// A title drawn by prism's alert is plain text, so one given as [Text] hands
+/// over its string; anything richer keeps standing as the alert's content.
+String _titleTextOf(Widget title) => title is Text
+    ? title.data ?? title.textSpan?.toPlainText() ?? ''
+    : '';
 
 Future<bool> showConfirmDialog({
   required BuildContext context,
@@ -8,20 +16,21 @@ Future<bool> showConfirmDialog({
   // @Deprecated('use `bool result = await showConfirmDialog()` instead')
   VoidCallback? onConfirm,
 }) async {
-  return await showDialog<bool>(
+  final titleText = _titleTextOf(title);
+  return await prism.showFloatingDialog<bool>(
         context: context,
-        builder: (context) => AlertDialog(
-          title: title,
-          content: content,
+        child: prism.AlertDialog(
+          title: titleText,
+          child: titleText.isEmpty ? title : content,
           actions: [
-            TextButton(
-              onPressed: Get.back,
+            prism.TextButton(
+              onPressed: () => Get.back(result: false),
               child: Text(
                 '取消',
                 style: TextStyle(color: ColorScheme.of(context).outline),
               ),
             ),
-            TextButton(
+            prism.TextButton(
               onPressed: () {
                 Get.back(result: true);
                 onConfirm?.call();
