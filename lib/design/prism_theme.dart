@@ -280,6 +280,44 @@ abstract final class DesignTheme {
       progressIndicatorTheme: base.progressIndicatorTheme.copyWith(
         color: scheme.primary,
       ),
+      // A field is outlined in prism's own superellipse and strokes only while
+      // focused; a lone field never takes a fill, or it reads as one more card.
+      inputDecorationTheme: base.inputDecorationTheme.copyWith(
+        filled: false,
+        isDense: true,
+        hintStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: prism_type.AppTextStyle.subheadline.size,
+          color: onSurfaceVariant,
+        ),
+        labelStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: prism_type.AppTextStyle.subheadline.size,
+          color: onSurfaceVariant,
+        ),
+        border: prism_shape.AppInputBorder(
+          borderSide: BorderSide(color: scheme.outlineVariant),
+        ),
+        enabledBorder: prism_shape.AppInputBorder(
+          borderSide: BorderSide(color: scheme.outlineVariant),
+        ),
+        focusedBorder: prism_shape.AppInputBorder(
+          borderSide: BorderSide(color: scheme.primary, width: 2),
+        ),
+        errorBorder: prism_shape.AppInputBorder(
+          borderSide: BorderSide(color: scheme.error),
+        ),
+        focusedErrorBorder: prism_shape.AppInputBorder(
+          borderSide: BorderSide(color: scheme.error, width: 2),
+        ),
+      ),
+      sliderTheme: base.sliderTheme.copyWith(
+        trackHeight: 20,
+        activeTrackColor: scheme.primary,
+        inactiveTrackColor: block,
+        thumbColor: scheme.primary,
+        overlayColor: scheme.primary,
+      ),
       tooltipTheme: base.tooltipTheme.copyWith(
         decoration: BoxDecoration(
           color: block,
