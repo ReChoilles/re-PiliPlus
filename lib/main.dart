@@ -7,6 +7,7 @@ import 'package:PiliPlus/common/widgets/custom_toast.dart';
 import 'package:PiliPlus/common/widgets/route_aware_mixin.dart';
 import 'package:PiliPlus/common/widgets/scale_app.dart';
 import 'package:PiliPlus/common/widgets/scroll_behavior.dart';
+import 'package:PiliPlus/design/design.dart';
 import 'package:PiliPlus/http/init.dart';
 import 'package:PiliPlus/models/common/theme/theme_color_type.dart';
 import 'package:PiliPlus/plugin/pl_player/utils/fullscreen.dart';
@@ -47,6 +48,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
+import 'package:prism_ui/color_scheme.dart' as prism_scheme;
 import 'package:screen_brightness_platform_interface/screen_brightness_platform_interface.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -259,33 +261,56 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   static ColorScheme? _light, _dark;
+  static prism_scheme.ColorScheme? _prismLight, _prismDark;
 
   static (ThemeData, ThemeData) getAllTheme() {
     final dynamicColor = _light != null && _dark != null && Pref.dynamicColor;
+    final customColor = Pref.customColor;
+    final brandColor =
+        colorThemeTypes.elementAtOrNull(customColor)?.color ??
+        Color(customColor);
+    final variant = Pref.schemeVariant;
 
-    final ColorScheme lightScheme, darkScheme;
-    if (dynamicColor) {
-      lightScheme = _light!;
-      darkScheme = _dark!;
-    } else {
-      final customColor = Pref.customColor;
-      final brandColor =
-          colorThemeTypes.elementAtOrNull(customColor)?.color ??
-          Color(customColor);
-      final variant = Pref.schemeVariant;
+    // One seed builds both schemes: prism's for the design system's own
+    // components, Material's for everything still drawn by Material.
+    final seedColor = dynamicColor ? _light!.primary : brandColor;
+    final prismLight = DesignTheme.schemeOf(
+      seedColor: seedColor,
+      brightness: Brightness.light,
+      variantName: variant.name,
+    );
+    final prismDark = DesignTheme.schemeOf(
+      seedColor: seedColor,
+      brightness: Brightness.dark,
+      variantName: variant.name,
+      pureBlack: Pref.isPureBlackTheme,
+    );
+    _prismLight = prismLight;
+    _prismDark = prismDark;
 
-      lightScheme = brandColor.asColorSchemeSeed(variant, .light);
-      darkScheme = brandColor.asColorSchemeSeed(variant, .dark);
-    }
+    final lightScheme = DesignTheme.materialSchemeOf(
+      prismLight,
+      base: dynamicColor
+          ? _light!
+          : brandColor.asColorSchemeSeed(variant, .light),
+    );
+    final darkScheme = DesignTheme.materialSchemeOf(
+      prismDark,
+      base: dynamicColor
+          ? _dark!
+          : brandColor.asColorSchemeSeed(variant, .dark),
+    );
 
     return (
       ThemeUtils.lightTheme = ThemeUtils.getThemeData(
         colorScheme: lightScheme,
+        prismScheme: prismLight,
         isDynamic: dynamicColor,
       ),
       ThemeUtils.darkTheme = ThemeUtils.getThemeData(
         isDark: true,
         colorScheme: darkScheme,
+        prismScheme: prismDark,
         isDynamic: dynamicColor,
       ),
     );
@@ -299,7 +324,10 @@ class MyApp extends StatelessWidget {
       theme: light,
       darkTheme: dark,
       themeMode: ThemeUtils.themeMode = Pref.themeMode,
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      localizationsDelegates: [
+        ...GlobalMaterialLocalizations.delegates,
+        PiliUiLocalizations.delegate,
+      ],
       locale: const Locale("zh", "CN"),
       fallbackLocale: const Locale("zh", "CN"),
       supportedLocales: const [Locale("zh", "CN"), Locale("en", "US")],
@@ -347,6 +375,18 @@ class MyApp extends StatelessWidget {
           padding: tmpPadding,
           viewPadding: tmpPadding,
         ),
+        child: child!,
+      );
+    }
+    // prism_ui's components read their own theme and surface stack; Material's
+    // theme above reads the scheme both were built from.
+    final prismTheme = Theme.of(context).brightness == Brightness.dark
+        ? _prismDark
+        : _prismLight;
+    if (prismTheme != null) {
+      child = PrismScope(
+        scheme: prismTheme,
+        fontFamily: FontUtils.fontFamily,
         child: child!,
       );
     }

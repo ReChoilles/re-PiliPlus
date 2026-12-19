@@ -1,5 +1,7 @@
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/design/prism_theme.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
+import 'package:prism_ui/color_scheme.dart' as prism_scheme;
 import 'package:PiliPlus/utils/font_utils.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoThemeData;
@@ -29,6 +31,7 @@ abstract final class ThemeUtils {
 
   static ThemeData getThemeData({
     required ColorScheme colorScheme,
+    required prism_scheme.ColorScheme prismScheme,
     required bool isDynamic,
     bool isDark = false,
   }) {
@@ -166,9 +169,19 @@ abstract final class ThemeUtils {
       ),
     );
     if (isDark && Pref.isPureBlackTheme) {
-      return darkenTheme(theme);
+      return DesignTheme.applyTo(
+        darkenTheme(theme),
+        scheme: prismScheme,
+        fontFamily: fontFamily,
+        fontWeight: fontWeight,
+      );
     }
-    return theme;
+    return DesignTheme.applyTo(
+      theme,
+      scheme: prismScheme,
+      fontFamily: fontFamily,
+      fontWeight: fontWeight,
+    );
   }
 
   static ThemeData darkenTheme(ThemeData theme) {

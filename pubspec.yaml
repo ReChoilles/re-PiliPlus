@@ -155,6 +155,8 @@ dependencies:
       url: https://github.com/bggRGjQaUbCoE/piliplus_share.git
       ref: main
   pretty_qr_code: ^3.3.0
+  prism_ui:
+    path: packages/prism_ui
   protobuf: ^6.0.0
   re_highlight: ^0.0.3
   saver_gallery: ^5.0.2
