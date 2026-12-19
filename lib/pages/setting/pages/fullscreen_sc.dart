@@ -8,6 +8,7 @@ import 'package:PiliPlus/models_new/live/live_superchat/item.dart';
 import 'package:PiliPlus/pages/live_room/superchat/superchat_card.dart';
 import 'package:PiliPlus/plugin/pl_player/utils/fullscreen.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
+import 'package:PiliPlus/design/components/prism_switch.dart';
 import 'package:PiliPlus/utils/global_data.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
@@ -106,13 +107,9 @@ class _FullScreenScState extends State<FullScreenSc> {
         title: Row(
           children: [
             const Text('全屏 SuperChat 设置'),
-            Transform.scale(
-              scale: 0.8,
-              alignment: .centerRight,
-              child: Switch(
-                value: _enable,
-                onChanged: _onEnableChanged,
-              ),
+            PrismSwitch(
+              value: _enable,
+              onChanged: _onEnableChanged,
             ),
           ],
         ),
